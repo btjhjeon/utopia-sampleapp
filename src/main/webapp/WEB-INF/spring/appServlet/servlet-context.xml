@@ -21,7 +21,44 @@
     <context:component-scan base-package="com.github.bestheroz"/>
 
     <!-- Enables the Spring MVC @Controller programming model -->
-    <annotation-driven conversion-service="conversionService"/>
+    <annotation-driven conversion-service="conversionService" content-negotiation-manager="contentNegotiationManager">
+        <message-converters register-defaults="false">
+            <beans:bean class="org.springframework.http.converter.json.GsonHttpMessageConverter">
+                <beans:property name="gson">
+                    <beans:bean class="com.github.bestheroz.standard.common.util.MyMapperUtils" factory-method="getGsonObject"/>
+                </beans:property>
+            </beans:bean>
+            <beans:bean class="org.springframework.http.converter.json.MappingJackson2HttpMessageConverter">
+                <beans:property name="objectMapper">
+                    <beans:bean class="org.springframework.http.converter.json.Jackson2ObjectMapperFactoryBean">
+                        <beans:property name="modulesToInstall">
+                            <beans:list>
+                                <beans:value>com.fasterxml.jackson.datatype.joda.JodaModule</beans:value>
+                            </beans:list>
+                        </beans:property>
+                        <beans:property name="featuresToDisable">
+                            <beans:array>
+                                <beans:bean class="org.springframework.beans.factory.config.FieldRetrievingFactoryBean">
+                                    <beans:property name="staticField" value="com.fasterxml.jackson.databind.SerializationFeature.WRITE_DATES_AS_TIMESTAMPS"/>
+                                </beans:bean>
+                            </beans:array>
+                        </beans:property>
+                    </beans:bean>
+                </beans:property>
+            </beans:bean>
+            <beans:bean class="org.springframework.http.converter.StringHttpMessageConverter">
+                <beans:property name="defaultCharset" value="UTF-8"/>
+            </beans:bean>
+            <beans:bean class="org.springframework.http.converter.ResourceHttpMessageConverter"/>
+            <beans:bean class="org.springframework.http.converter.ByteArrayHttpMessageConverter"/>
+        </message-converters>
+    </annotation-driven>
+
+    <beans:bean id="contentNegotiationManager" class="org.springframework.web.accept.ContentNegotiationManagerFactoryBean">
+        <beans:property name="favorParameter" value="false"/>
+        <beans:property name="ignoreAcceptHeader" value="false"/>
+        <beans:property name="defaultContentType" value="application/json"/>
+    </beans:bean>
     <default-servlet-handler/>
 
     <!-- 인터셉트 -->
