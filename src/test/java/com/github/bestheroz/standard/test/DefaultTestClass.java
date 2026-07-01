@@ -28,8 +28,14 @@ public class DefaultTestClass {
 
     @BeforeEach
     public void setup() {
-        MockitoAnnotations.initMocks(this);
+        MockitoAnnotations.openMocks(this);
         MyTestUtils.setMockMvc(MockMvcBuilders.webAppContextSetup(this.wac).build());
+        // Ensure login is performed before each test
+        final TableSampleMemberMstVO tableSampleMemberMstVO = new TableSampleMemberMstVO();
+        tableSampleMemberMstVO.setMemberId("1");
+        MyTestUtils
+                .doLogined(MyMapperUtils
+                        .writeObjectAsObject(MyAccessBeanUtils.getBean(TableSampleMemberMstDAO.class).getVO(tableSampleMemberMstVO, Collections.singleton("memberId")), LoginVO.class));
     }
 
     @Test

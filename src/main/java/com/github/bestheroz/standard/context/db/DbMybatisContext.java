@@ -13,7 +13,7 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.transaction.PlatformTransactionManager;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import javax.sql.DataSource;
 import java.io.Serializable;
 
@@ -93,7 +93,7 @@ public class DbMybatisContext {
         sqlSessionFactory.setConfigLocation(applicationContext.getResource("classpath:mybatis-config.xml"));
         sqlSessionFactory.setTypeAliasesPackage("com.github.bestheroz.sample");
         sqlSessionFactory.setTypeAliasesSuperType(Serializable.class);
-        sqlSessionFactory.setMapperLocations(applicationContext.getResources("classpath:**/*Mapper.xml"));
+        sqlSessionFactory.setMapperLocations(applicationContext.getResources("classpath*:com/github/bestheroz/**/*Mapper.xml"));
         return sqlSessionFactory;
     }
 
