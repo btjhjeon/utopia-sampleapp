@@ -28,7 +28,7 @@
         <ziplet-version>2.4.1</ziplet-version>
         <lucy-version>1.6.3</lucy-version>
         <poi-version>5.2.5</poi-version>
-        <pdfbox-version>3.0.2</pdfbox-version>
+        <pdfbox-version>2.0.31</pdfbox-version>
         <boxable-version>1.7.0</boxable-version>
         <h2database-version>2.2.224</h2database-version>
     </properties>

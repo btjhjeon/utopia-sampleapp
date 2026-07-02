@@ -1,4 +1,5 @@
 package com.github.bestheroz.standard.common.file.excel;
+import org.springframework.stereotype.Component;
 
 import com.github.bestheroz.sample.context.db.H2dbMybatisContext;
 import com.github.bestheroz.standard.common.exception.CommonException;
@@ -30,6 +31,7 @@ import java.sql.Statement;
 import java.util.List;
 import java.util.Map;
 
+@Component("hugeExcelView")
 public class HugeExcelService extends AbstractExcelXView {
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
     public static final String VIEW_NAME = "hugeExcelView";

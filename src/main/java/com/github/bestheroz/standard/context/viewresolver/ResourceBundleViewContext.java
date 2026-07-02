@@ -2,6 +2,7 @@ package com.github.bestheroz.standard.context.viewresolver;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.view.BeanNameViewResolver;
 import org.springframework.web.servlet.view.ResourceBundleViewResolver;
 
 @Configuration
@@ -14,5 +15,12 @@ public class ResourceBundleViewContext {
         resourceBundleViewResolver.setBasename("properties/views");
 
         return resourceBundleViewResolver;
+    }
+
+    @Bean
+    public BeanNameViewResolver beanNameViewResolver() {
+        final BeanNameViewResolver resolver = new BeanNameViewResolver();
+        resolver.setOrder(1);
+        return resolver;
     }
 }
