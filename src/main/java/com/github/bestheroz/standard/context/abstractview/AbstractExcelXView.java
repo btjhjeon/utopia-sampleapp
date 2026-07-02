@@ -28,9 +28,9 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.support.RequestContextUtils;
 import org.springframework.web.servlet.view.AbstractView;
 
-import javax.servlet.ServletOutputStream;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletOutputStream;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -259,24 +259,20 @@ public abstract class AbstractExcelXView extends AbstractView {
     }
 
     private void setString(final SXSSFCell cell, final String text) {
-        cell.setCellType(org.apache.poi.ss.usermodel.CellType.STRING);
         cell.setCellValue(this.getSecureCellText(text));
     }
 
     private void setStringCenter(final SXSSFCell cell, final String text) {
-        cell.setCellType(org.apache.poi.ss.usermodel.CellType.STRING);
         cell.setCellStyle(this.stringCenterStyle);
         cell.setCellValue(this.getSecureCellText(text));
     }
 
     private void setStringRight(final SXSSFCell cell, final String text) {
-        cell.setCellType(org.apache.poi.ss.usermodel.CellType.STRING);
         cell.setCellStyle(this.stringRightStyle);
         cell.setCellValue(this.getSecureCellText(text));
     }
 
     private void setInteger(final SXSSFCell cell, final String text) {
-        cell.setCellType(org.apache.poi.ss.usermodel.CellType.NUMERIC);
         cell.setCellStyle(this.numberStyle);
         try {
             cell.setCellValue((long) Double.parseDouble(this.getSecureCellText(text)));
@@ -287,7 +283,6 @@ public abstract class AbstractExcelXView extends AbstractView {
     }
 
     private void setDouble(final SXSSFCell cell, final String text) {
-        cell.setCellType(org.apache.poi.ss.usermodel.CellType.NUMERIC);
         cell.setCellStyle(this.doubleStyle);
         try {
             cell.setCellValue(Double.parseDouble(this.getSecureCellText(text)));
@@ -298,7 +293,6 @@ public abstract class AbstractExcelXView extends AbstractView {
     }
 
     private void setDate(final SXSSFCell cell, final String text) {
-        cell.setCellType(org.apache.poi.ss.usermodel.CellType.STRING);
         cell.setCellStyle(this.dateStyle);
         try {
             cell.setCellValue(this.getSecureCellText(text));

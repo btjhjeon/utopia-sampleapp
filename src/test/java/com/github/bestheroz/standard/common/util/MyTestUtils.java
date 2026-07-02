@@ -114,10 +114,7 @@ public class MyTestUtils {
     public static void logReponse(final MvcResult mvcResult) {
         try {
             final String requestURI = mvcResult.getRequest().getRequestURI();
-            final JsonObject response = MyMapperUtils.writeObjectAsJsonObject(mvcResult.getResponse());
-            response.remove("content");
-            response.remove("outputStream");
-            LOGGER.debug("result.header : {}\n{}", requestURI, response.toString());
+            LOGGER.debug("result.status : {} {}", requestURI, mvcResult.getResponse().getStatus());
             LOGGER.debug("result.content : {}\n{}", requestURI, mvcResult.getResponse().getContentAsString());
         } catch (final Throwable e) {
             LOGGER.warn(ExceptionUtils.getStackTrace(e));

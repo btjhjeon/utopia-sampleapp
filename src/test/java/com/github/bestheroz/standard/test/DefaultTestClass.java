@@ -10,7 +10,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockitoAnnotations;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
+import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.web.WebAppConfiguration;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
@@ -19,7 +19,7 @@ import org.springframework.web.context.WebApplicationContext;
 
 import java.util.Collections;
 
-@SpringJUnitConfig(locations = {"file:src/main/webapp/WEB-INF/spring/root-context.xml", "file:src/main/webapp/WEB-INF/spring/appServlet/servlet-context.xml"})
+@SpringBootTest
 @WebAppConfiguration
 @Transactional
 public class DefaultTestClass {
@@ -28,8 +28,9 @@ public class DefaultTestClass {
 
     @BeforeEach
     public void setup() {
-        MockitoAnnotations.initMocks(this);
+        MockitoAnnotations.openMocks(this);
         MyTestUtils.setMockMvc(MockMvcBuilders.webAppContextSetup(this.wac).build());
+        this.login();
     }
 
     @Test
