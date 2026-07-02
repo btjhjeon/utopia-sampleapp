@@ -28,8 +28,9 @@ public class DefaultTestClass {
 
     @BeforeEach
     public void setup() {
-        MockitoAnnotations.initMocks(this);
+        MockitoAnnotations.openMocks(this);
         MyTestUtils.setMockMvc(MockMvcBuilders.webAppContextSetup(this.wac).build());
+        this.login();
     }
 
     @Test
