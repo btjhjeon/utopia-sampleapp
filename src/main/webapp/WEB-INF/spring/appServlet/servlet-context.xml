@@ -18,10 +18,20 @@
         <beans:property name="contentType" value="text/html;charset=UTF-8"/>
     </beans:bean>
 
+    <!-- Content Negotiation for Spring 6 (suffix-based negotiation was removed) -->
+    <beans:bean id="contentNegotiationManager" class="org.springframework.web.accept.ContentNegotiationManagerFactoryBean">
+        <beans:property name="defaultContentType" value="application/json"/>
+        <beans:property name="favorParameter" value="false"/>
+    </beans:bean>
+
     <context:component-scan base-package="com.github.bestheroz"/>
 
     <!-- Enables the Spring MVC @Controller programming model -->
-    <annotation-driven conversion-service="conversionService"/>
+    <annotation-driven content-negotiation-manager="contentNegotiationManager" conversion-service="conversionService">
+        <message-converters register-defaults="true">
+            <beans:bean class="com.github.bestheroz.standard.context.message.MessageConverterContext"/>
+        </message-converters>
+    </annotation-driven>
     <default-servlet-handler/>
 
     <!-- 인터셉트 -->

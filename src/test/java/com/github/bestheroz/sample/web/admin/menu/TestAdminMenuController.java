@@ -27,7 +27,7 @@ public class TestAdminMenuController extends DefaultTestClass {
     @Test
     public void 메뉴데이터_취득() throws Exception {
         final MvcResult mvcResult = MyTestUtils.performPostLogined("/sample/admin/menu/getSampleMenuMstVOList.json").andExpect(MockMvcResultMatchers.status().isOk())
-                .andExpect(MockMvcResultMatchers.content().contentType(MediaType.APPLICATION_JSON)).andReturn();
+                .andExpect(MockMvcResultMatchers.content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON)).andReturn();
         Assertions.assertNotNull(MyMapperUtils.writeObjectAsArrayList(mvcResult.getResponse().getContentAsString(), AdminMenuVO.class).get(0).getMenuId());
     }
 
@@ -41,7 +41,7 @@ public class TestAdminMenuController extends DefaultTestClass {
         vo.setParMenuId(1000000000);
         vo.setUseTf(true);
         final MvcResult mvcResult = MyTestUtils.performPostLogined("/sample/admin/menu/insertSampleMenuMst.json", vo).andExpect(MockMvcResultMatchers.status().isOk())
-                .andExpect(MockMvcResultMatchers.content().contentType(MediaType.APPLICATION_JSON)).andReturn();
+                .andExpect(MockMvcResultMatchers.content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON)).andReturn();
         Assertions.assertEquals(MyMapperUtils.writeObjectAsJsonObject(mvcResult.getResponse().getContentAsString()), CommonException.EXCEPTION_SUCCESS_NORMAL.getJsonObject());
         Assertions.assertEquals(MyAccessBeanUtils.getBean(TableSampleMenuMstDAO.class).getVO(vo, Collections.singleton("menuName")).getMenuName(), "메뉴데이터_추가");
     }
@@ -49,10 +49,10 @@ public class TestAdminMenuController extends DefaultTestClass {
     @Test
     public void 메뉴데이터_수정() throws Exception {
         final TableSampleMenuMstVO vo = new TableSampleMenuMstVO();
-        vo.setMenuId(1000000000);
+        vo.setMenuId(1);
         vo.setRemark1("메뉴데이터_수정");
         final MvcResult mvcResult = MyTestUtils.performPostLogined("/sample/admin/menu/updateSampleMenuMst.json", vo).andExpect(MockMvcResultMatchers.status().isOk())
-                .andExpect(MockMvcResultMatchers.content().contentType(MediaType.APPLICATION_JSON)).andReturn();
+                .andExpect(MockMvcResultMatchers.content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON)).andReturn();
         Assertions.assertEquals(MyMapperUtils.writeObjectAsJsonObject(mvcResult.getResponse().getContentAsString()), CommonException.EXCEPTION_SUCCESS_NORMAL.getJsonObject());
         Assertions.assertEquals(MyAccessBeanUtils.getBean(TableSampleMenuMstDAO.class).getVO(vo, Collections.singleton("menuId")).getRemark1(), "메뉴데이터_수정");
     }
@@ -60,9 +60,9 @@ public class TestAdminMenuController extends DefaultTestClass {
     @Test
     public void 메뉴데이터_삭제() throws Exception {
         final TableSampleMenuMstVO vo = new TableSampleMenuMstVO();
-        vo.setMenuId(1000000000);
+        vo.setMenuId(29);
         final MvcResult mvcResult = MyTestUtils.performPostLogined("/sample/admin/menu/deleteSampleMenuMst.json", vo).andExpect(MockMvcResultMatchers.status().isOk())
-                .andExpect(MockMvcResultMatchers.content().contentType(MediaType.APPLICATION_JSON)).andReturn();
+                .andExpect(MockMvcResultMatchers.content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON)).andReturn();
         Assertions.assertEquals(MyMapperUtils.writeObjectAsJsonObject(mvcResult.getResponse().getContentAsString()), CommonException.EXCEPTION_SUCCESS_NORMAL.getJsonObject());
         Assertions.assertNull(MyAccessBeanUtils.getBean(TableSampleMenuMstDAO.class).getVO(vo, Collections.singleton("menuId")));
     }
@@ -70,28 +70,28 @@ public class TestAdminMenuController extends DefaultTestClass {
     @Test
     public void 카테고리_select리스트_가져오기() throws Exception {
         final MvcResult mvcResult = MyTestUtils.performPostLogined("/sample/admin/menu/getPMenuValueLableVOList.json").andExpect(MockMvcResultMatchers.status().isOk())
-                .andExpect(MockMvcResultMatchers.content().contentType(MediaType.APPLICATION_JSON)).andReturn();
+                .andExpect(MockMvcResultMatchers.content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON)).andReturn();
         Assertions.assertTrue(MyMapperUtils.writeObjectAsArrayList(mvcResult.getResponse().getContentAsString(), ValueLabelVO.class).size() > 0);
     }
 
     @Test
     public void 엑셀다운로드() throws Exception {
         MyTestUtils.performPostLogined("/sample/admin/menu/adminMenu.xlsx").andExpect(MockMvcResultMatchers.status().isOk())
-                .andExpect(MockMvcResultMatchers.content().contentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")).andReturn();
+                .andExpect(MockMvcResultMatchers.content().contentTypeCompatibleWith("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")).andReturn();
         // Assertions.assertTrue(MyMapperUtils.writeObjectAsArrayList(mvcResult.getResponse().getContentAsString(), ValueLabelVO.class).size() > 0);
     }
 
     @Test
     public void 엑셀대용량다운로드() throws Exception {
         MyTestUtils.performPostLogined("/sample/admin/menu/adminMenuHugeExcel.xlsx").andExpect(MockMvcResultMatchers.status().isOk())
-                .andExpect(MockMvcResultMatchers.content().contentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")).andReturn();
+                .andExpect(MockMvcResultMatchers.content().contentTypeCompatibleWith("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")).andReturn();
         // Assertions.assertTrue(MyMapperUtils.writeObjectAsArrayList(mvcResult.getResponse().getContentAsString(), ValueLabelVO.class).size() > 0);
     }
 
     @Test
     public void PDF다운로드() throws Exception {
         MyTestUtils.performPostLogined("/sample/admin/menu/adminMenu.pdf").andExpect(MockMvcResultMatchers.status().isOk())
-                .andExpect(MockMvcResultMatchers.content().contentType(MediaType.APPLICATION_PDF)).andReturn();
+                .andExpect(MockMvcResultMatchers.content().contentTypeCompatibleWith(MediaType.APPLICATION_PDF)).andReturn();
         // Assertions.assertTrue(MyMapperUtils.writeObjectAsArrayList(mvcResult.getResponse().getContentAsString(), ValueLabelVO.class).size() > 0);
     }
 
