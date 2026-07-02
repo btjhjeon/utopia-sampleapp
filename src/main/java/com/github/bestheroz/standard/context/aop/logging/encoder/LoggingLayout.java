@@ -5,7 +5,6 @@ import ch.qos.logback.core.CoreConstants;
 import ch.qos.logback.core.LayoutBase;
 import com.github.bestheroz.standard.common.util.MyDateUtils;
 import org.apache.commons.lang3.StringUtils;
-import studio.raptor.sqlparser.SQLUtils;
 
 public class LoggingLayout extends LayoutBase<ILoggingEvent> {
     private static final String TOTAL_LENGTH = "Total length : ";
@@ -85,7 +84,7 @@ public class LoggingLayout extends LayoutBase<ILoggingEvent> {
         if (StringUtils.length(formattedMessage) > 20000) {
             sbuf.append("\n").append(StringUtils.abbreviate(formattedMessage, 20000)).append("\n");
         } else {
-            sbuf.append("\n").append(SQLUtils.formatOracle(formattedMessage)).append("\n");
+            sbuf.append("\n").append(formattedMessage).append("\n");
         }
         sbuf.append(CoreConstants.LINE_SEPARATOR);
     }

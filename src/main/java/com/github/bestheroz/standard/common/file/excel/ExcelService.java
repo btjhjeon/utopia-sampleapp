@@ -1,4 +1,5 @@
 package com.github.bestheroz.standard.common.file.excel;
+import org.springframework.stereotype.Component;
 
 import com.github.bestheroz.standard.common.util.MyDateUtils;
 import com.github.bestheroz.standard.common.util.MyFileUtils;
@@ -22,11 +23,12 @@ import org.apache.poi.xssf.usermodel.XSSFFont;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.util.List;
 import java.util.Map;
 
+@Component("excelView")
 public class ExcelService extends AbstractExcelXView {
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
     public static final String VIEW_NAME = "excelView";

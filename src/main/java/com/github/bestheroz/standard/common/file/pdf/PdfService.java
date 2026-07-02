@@ -1,4 +1,5 @@
 package com.github.bestheroz.standard.common.file.pdf;
+import org.springframework.stereotype.Component;
 
 import be.quodlibet.boxable.BaseTable;
 import be.quodlibet.boxable.Cell;
@@ -19,8 +20,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.io.ClassPathResource;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.awt.*;
 import java.io.IOException;
 import java.util.List;
@@ -31,6 +32,7 @@ import java.util.Map;
  *
  * @author www.codejava.net
  */
+@Component("pdfView")
 public class PdfService extends AbstractPdfboxView {
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
     private static final String FONT_PATH = "/font/MALGUNBD.TTF";

@@ -1,4 +1,5 @@
 package com.github.bestheroz.standard.common.file.excel;
+import org.springframework.stereotype.Component;
 
 import com.github.bestheroz.sample.context.db.H2dbMybatisContext;
 import com.github.bestheroz.standard.common.exception.CommonException;
@@ -22,14 +23,15 @@ import org.apache.poi.xssf.usermodel.XSSFFont;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.List;
 import java.util.Map;
 
+@Component("hugeExcelView")
 public class HugeExcelService extends AbstractExcelXView {
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
     public static final String VIEW_NAME = "hugeExcelView";
