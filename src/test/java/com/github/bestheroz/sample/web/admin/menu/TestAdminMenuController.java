@@ -49,7 +49,7 @@ public class TestAdminMenuController extends DefaultTestClass {
     @Test
     public void 메뉴데이터_수정() throws Exception {
         final TableSampleMenuMstVO vo = new TableSampleMenuMstVO();
-        vo.setMenuId(1000000000);
+        vo.setMenuId(1);
         vo.setRemark1("메뉴데이터_수정");
         final MvcResult mvcResult = MyTestUtils.performPostLogined("/sample/admin/menu/updateSampleMenuMst.json", vo).andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(MockMvcResultMatchers.content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON)).andReturn();
@@ -60,7 +60,7 @@ public class TestAdminMenuController extends DefaultTestClass {
     @Test
     public void 메뉴데이터_삭제() throws Exception {
         final TableSampleMenuMstVO vo = new TableSampleMenuMstVO();
-        vo.setMenuId(1000000000);
+        vo.setMenuId(29);
         final MvcResult mvcResult = MyTestUtils.performPostLogined("/sample/admin/menu/deleteSampleMenuMst.json", vo).andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(MockMvcResultMatchers.content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON)).andReturn();
         Assertions.assertEquals(MyMapperUtils.writeObjectAsJsonObject(mvcResult.getResponse().getContentAsString()), CommonException.EXCEPTION_SUCCESS_NORMAL.getJsonObject());
