@@ -21,7 +21,11 @@
     <context:component-scan base-package="com.github.bestheroz"/>
 
     <!-- Enables the Spring MVC @Controller programming model -->
-    <annotation-driven conversion-service="conversionService"/>
+    <annotation-driven conversion-service="conversionService" content-negotiation-manager="contentNegotiationManager"/>
+
+    <beans:bean id="contentNegotiationManager" class="org.springframework.web.accept.ContentNegotiationManagerFactoryBean">
+        <beans:property name="defaultContentType" value="application/json"/>
+    </beans:bean>
     <default-servlet-handler/>
 
     <!-- 인터셉트 -->
