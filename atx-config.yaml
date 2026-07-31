@@ -1,0 +1,8 @@
+additionalPlanContext: 'Upgrade Java to 21 and Spring Boot to 3.5.11.
+
+  Commit & push the changes, and make pull request with the detailed description about
+  the changes.
+
+  Put the prefix "[ATX]" in the commit comment.'
+codeRepositoryPath: .
+transformationName: AWS/java-version-upgrade

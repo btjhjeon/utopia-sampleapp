@@ -83,6 +83,7 @@ public class MyTestUtils {
     private static ResultActions performPost(final String url, final Object params, final boolean isLogined) {
         try {
             final MockHttpServletRequestBuilder mockHttpServletRequestBuilder = MockMvcRequestBuilders.post(StringUtils.startsWith(url, CommonCode.CONTEXT_PATH) ? url : CommonCode.CONTEXT_PATH + url);
+            mockHttpServletRequestBuilder.accept(org.springframework.http.MediaType.ALL);
             if (isLogined) {
                 setLoginedSession(mockHttpServletRequestBuilder);
             }
@@ -114,10 +115,7 @@ public class MyTestUtils {
     public static void logReponse(final MvcResult mvcResult) {
         try {
             final String requestURI = mvcResult.getRequest().getRequestURI();
-            final JsonObject response = MyMapperUtils.writeObjectAsJsonObject(mvcResult.getResponse());
-            response.remove("content");
-            response.remove("outputStream");
-            LOGGER.debug("result.header : {}\n{}", requestURI, response.toString());
+            LOGGER.debug("result.header : {} status={}", requestURI, mvcResult.getResponse().getStatus());
             LOGGER.debug("result.content : {}\n{}", requestURI, mvcResult.getResponse().getContentAsString());
         } catch (final Throwable e) {
             LOGGER.warn(ExceptionUtils.getStackTrace(e));

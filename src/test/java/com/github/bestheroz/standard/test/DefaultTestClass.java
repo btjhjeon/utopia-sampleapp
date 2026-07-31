@@ -7,7 +7,9 @@ import com.github.bestheroz.standard.common.util.MyAccessBeanUtils;
 import com.github.bestheroz.standard.common.util.MyMapperUtils;
 import com.github.bestheroz.standard.common.util.MyTestUtils;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestMethodOrder;
 import org.mockito.MockitoAnnotations;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
@@ -22,14 +24,21 @@ import java.util.Collections;
 @SpringJUnitConfig(locations = {"file:src/main/webapp/WEB-INF/spring/root-context.xml", "file:src/main/webapp/WEB-INF/spring/appServlet/servlet-context.xml"})
 @WebAppConfiguration
 @Transactional
+@TestMethodOrder(MethodOrderer.MethodName.class)
 public class DefaultTestClass {
     @Autowired
     protected WebApplicationContext wac;
 
     @BeforeEach
     public void setup() {
-        MockitoAnnotations.initMocks(this);
+        MockitoAnnotations.openMocks(this);
         MyTestUtils.setMockMvc(MockMvcBuilders.webAppContextSetup(this.wac).build());
+        // Login for all tests
+        final TableSampleMemberMstVO tableSampleMemberMstVO = new TableSampleMemberMstVO();
+        tableSampleMemberMstVO.setMemberId("1");
+        MyTestUtils
+                .doLogined(MyMapperUtils
+                        .writeObjectAsObject(MyAccessBeanUtils.getBean(TableSampleMemberMstDAO.class).getVO(tableSampleMemberMstVO, Collections.singleton("memberId")), LoginVO.class));
     }
 
     @Test
