@@ -1,0 +1,13 @@
+additionalPlanContext: 'Upgrade Java to 21 and Spring Boot to 3.5.11.
+
+  Put the prefix "[ATX]" in the commit comment.
+
+
+  Commit the changes to the local repository only. Do not push and do not open a pull
+  request: this environment has no Git credentials. After the run the platform pushes
+  the committed result to a new branch named atx/<job id> and opens the pull request
+  itself. It uses the commit subject as the pull request title and the commit message
+  body as the description, so write the detailed description of the changes in the
+  commit message body.'
+codeRepositoryPath: .
+transformationName: AWS/java-version-upgrade
