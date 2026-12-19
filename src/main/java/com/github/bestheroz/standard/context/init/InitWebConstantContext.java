@@ -8,7 +8,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.util.TimeZone;
 
 @Configuration

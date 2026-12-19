@@ -8,8 +8,9 @@ import org.springframework.http.converter.StringHttpMessageConverter;
 import org.springframework.http.converter.json.GsonHttpMessageConverter;
 import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 
 @Configuration
@@ -19,8 +20,7 @@ public class MessageConverterContext {
 
     @PostConstruct
     public void initStuff() {
-        final List<HttpMessageConverter<?>> messageConverters = this.adapter.getMessageConverters();
-        messageConverters.clear();
+        final List<HttpMessageConverter<?>> messageConverters = new ArrayList<>();
 
         final GsonHttpMessageConverter gsonHttpMessageConverter = new GsonHttpMessageConverter();
         gsonHttpMessageConverter.setGson(MyMapperUtils.getGsonObject());

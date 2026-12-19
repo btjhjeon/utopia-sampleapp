@@ -9,6 +9,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.ResultActions;
@@ -114,9 +115,16 @@ public class MyTestUtils {
     public static void logReponse(final MvcResult mvcResult) {
         try {
             final String requestURI = mvcResult.getRequest().getRequestURI();
-            final JsonObject response = MyMapperUtils.writeObjectAsJsonObject(mvcResult.getResponse());
-            response.remove("content");
-            response.remove("outputStream");
+            // Java 17+ strong encapsulation forbids reflective Gson serialization of MockHttpServletResponse internals,
+            // so only the accessible response header values are logged.
+            final MockHttpServletResponse mockResponse = mvcResult.getResponse();
+            final JsonObject response = new JsonObject();
+            response.addProperty("status", mockResponse.getStatus());
+            response.addProperty("contentType", mockResponse.getContentType());
+            response.addProperty("characterEncoding", mockResponse.getCharacterEncoding());
+            for (final String headerName : mockResponse.getHeaderNames()) {
+                response.addProperty(headerName, String.valueOf(mockResponse.getHeaderValues(headerName)));
+            }
             LOGGER.debug("result.header : {}\n{}", requestURI, response.toString());
             LOGGER.debug("result.content : {}\n{}", requestURI, mvcResult.getResponse().getContentAsString());
         } catch (final Throwable e) {
