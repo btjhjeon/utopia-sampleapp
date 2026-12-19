@@ -2,7 +2,7 @@ package com.github.bestheroz.standard.context.filter.https;
 
 import org.apache.commons.lang3.StringUtils;
 
-import javax.servlet.http.*;
+import jakarta.servlet.http.*;
 
 public class HttpsRequestWrapper extends HttpServletRequestWrapper {
 

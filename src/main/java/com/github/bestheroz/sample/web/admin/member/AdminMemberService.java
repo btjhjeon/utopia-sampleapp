@@ -8,7 +8,7 @@ import com.github.bestheroz.standard.common.util.MyMapperUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
