@@ -39,9 +39,9 @@
         <h2database-version>1.4.200</h2database-version>
         <!-- maven 빌드 및 ant 배포 관련 -->
         <maven-eclipse-plugin-version>2.10</maven-eclipse-plugin-version>
-        <maven-compiler-plugin-version>3.8.1</maven-compiler-plugin-version>
-        <exec-maven-plugin-version>1.6.0</exec-maven-plugin-version>
-        <maven-war-plugin-version>3.2.2</maven-war-plugin-version>
+        <maven-compiler-plugin-version>3.14.1</maven-compiler-plugin-version>
+        <exec-maven-plugin-version>3.5.1</exec-maven-plugin-version>
+        <maven-war-plugin-version>3.4.0</maven-war-plugin-version>
         <maven-antrun-plugin-version>1.8</maven-antrun-plugin-version>
         <org.apache.ant-version>1.10.7</org.apache.ant-version>
         <jsch-version>0.1.55</jsch-version>
