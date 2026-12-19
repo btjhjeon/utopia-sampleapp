@@ -19,13 +19,13 @@
         <jdbcdslogexp2-version>2.1</jdbcdslogexp2-version>
         <ddal-sqlparser-version>3.0.3</ddal-sqlparser-version>
         <gson-version>2.13.2</gson-version>
-        <joda-time-version>2.10.4</joda-time-version>
+        <joda-time-version>2.14.0</joda-time-version>
         <lang3-version>3.18.0</lang3-version>
         <mybatis-version>3.5.20</mybatis-version>
         <mybatis-spring-version>3.0.6</mybatis-spring-version>
         <HikariCP-version>6.3.3</HikariCP-version>
-        <common-io-version>2.6</common-io-version>
-        <tika-version>1.22</tika-version>
+        <common-io-version>2.22.0</common-io-version>
+        <tika-version>3.3.3</tika-version>
         <commons-codec-version>1.18.0</commons-codec-version>
         <junit-version>5.12.2</junit-version>
         <servlet-api-version>6.0.0</servlet-api-version> <!-- tomcat10.1 : 6.0.0, tomcat9 : 4.0.1 tomcat8.5 : 3.1.0, tomcat7 : 3.0.1 -->
@@ -36,9 +36,11 @@
         <annotation-api-version>2.1.1</annotation-api-version>
         <ziplet-version>2.5.2</ziplet-version>
         <lucy-version>1.6.3</lucy-version>
-        <poi-version>4.1.1</poi-version>
-        <pdfbox-version>2.0.17</pdfbox-version>
+        <poi-version>5.5.1</poi-version>
+        <pdfbox-version>2.0.37</pdfbox-version>
         <boxable-version>1.5</boxable-version>
+        <guava-version>33.8.0-jre</guava-version>
+        <jsoup-version>1.24.1</jsoup-version>
         <mockito-version>5.17.0</mockito-version>
         <hamcrest-version>1.3</hamcrest-version>
         <h2database-version>2.3.232</h2database-version>
@@ -70,6 +72,17 @@
                 <version>${spring-boot-version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+            <!-- transitive dependencies of boxable, raised to releases without known vulnerabilities -->
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>${guava-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.jsoup</groupId>
+                <artifactId>jsoup</artifactId>
+                <version>${jsoup-version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
@@ -410,6 +423,8 @@
                 <version>${maven-compiler-plugin-version}</version>
                 <configuration>
                     <release>${java-version}</release>
+                    <!-- Spring 6.1+ resolves request parameter names only from -parameters metadata -->
+                    <parameters>true</parameters>
                     <compilerArgument>-proc:none</compilerArgument>
                     <!-- <debug>true</debug> -->
                     <showWarnings>true</showWarnings>
